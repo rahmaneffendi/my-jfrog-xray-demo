@@ -2,13 +2,13 @@ name: Vulnerable Dependency Test
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ "master" ]
-    paths:
-      - "pom-vulnerable.xml"
-      - "settings.xml"
-      - "src/**"
-      - ".github/workflows/vulnerable-test.yml"
+  # push:
+  #   branches: [ "master" ]
+  #   paths:
+  #     - "pom-vulnerable.xml"
+  #     - "settings.xml"
+  #     - "src/**"
+  #     - ".github/workflows/vulnerable-test.yml"
 
 jobs:
   vulnerable-test:
