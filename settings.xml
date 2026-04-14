@@ -1,0 +1,21 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+          https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <mirrors>
+    <mirror>
+      <id>jfrog</id>
+      <mirrorOf>*</mirrorOf>
+      <url>https://trial789.jfrog.io/artifactory/maven-repo-1-libs-release</url>
+    </mirror>
+  </mirrors>
+
+  <servers>
+    <server>
+      <id>jfrog</id>
+      <username>${env.JFROG_USER}</username>
+      <password>${env.JFROG_TOKEN}</password>
+    </server>
+  </servers>
+</settings>

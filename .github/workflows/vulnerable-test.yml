@@ -1,0 +1,31 @@
+name: Vulnerable Dependency Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "master" ]
+    paths:
+      - "pom-vulnerable.xml"
+      - "settings.xml"
+      - "src/**"
+      - ".github/workflows/vulnerable-test.yml"
+
+jobs:
+  vulnerable-test:
+    runs-on: ubuntu-latest
+    env:
+      JFROG_USER: ${{ secrets.JFROG_USER }}
+      JFROG_TOKEN: ${{ secrets.JFROG_TOKEN }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Run vulnerable dependency build
+        run: mvn -s settings.xml -f pom-vulnerable.xml clean package
